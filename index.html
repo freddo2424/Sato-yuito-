@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Totally Normal Website</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: white;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 0, 170, 0.35), transparent 20%),
+        radial-gradient(circle at 80% 30%, rgba(0, 247, 255, 0.28), transparent 20%),
+        radial-gradient(circle at 50% 80%, rgba(255, 255, 0, 0.22), transparent 20%),
+        linear-gradient(135deg, #10001f, #2a0038, #001d3d, #111);
+      background-size: 100% 100%;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .noise::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      background-image:
+        linear-gradient(rgba(255,255,255,.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.2) 1px, transparent 1px);
+      background-size: 3px 3px;
+      mix-blend-mode: screen;
+      z-index: 9999;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      text-align: center;
+      padding: 12px 16px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ff0000, #ff9900, #ffee00, #00ff66, #00e1ff, #7a5cff, #ff00d4);
+      color: black;
+      box-shadow: 0 6px 20px rgba(0,0,0,.3);
+    }
+
+    .hero {
+      padding: 72px 20px 40px;
+      text-align: center;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fff700;
+      color: black;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+      margin-bottom: 18px;
+      transform: rotate(-3deg);
+      box-shadow: 0 0 25px rgba(255,247,0,.45);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 7vw, 5.8rem);
+      line-height: 0.95;
+      letter-spacing: 1px;
+      text-shadow:
+        4px 4px 0 #ff00c8,
+        -4px -4px 0 #00eaff,
+        0 0 30px rgba(255,255,255,.15);
+      animation: wobble 2.2s infinite ease-in-out;
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(-1deg) scale(1); }
+      50% { transform: rotate(1deg) scale(1.02); }
+    }
+
+    .subtitle {
+      max-width: 880px;
+      margin: 22px auto 0;
+      font-size: 1.1rem;
+      opacity: 0.96;
+    }
+
+    .btn-row {
+      margin-top: 30px;
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+      min-height: 72px;
+    }
+
+    button {
+      border: none;
+      border-radius: 16px;
+      padding: 16px 24px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    }
+
+    button:hover {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .primary {
+      background: linear-gradient(135deg, #ffe600, #ff8500);
+      color: black;
+    }
+
+    .secondary {
+      background: linear-gradient(135deg, #00eaff, #246bff);
+      color: white;
+    }
+
+    .danger {
+      background: linear-gradient(135deg, #ff2e63, #b30059);
+      color: white;
+      position: relative;
+    }
+
+    .stickers {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .sticker {
+      position: absolute;
+      font-weight: 900;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(4px);
+      border: 2px solid rgba(255,255,255,.2);
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: 0 8px 25px rgba(0,0,0,.2);
+      animation: floaty 4s infinite ease-in-out;
+    }
+
+    .s1 { top: 80px; left: 4%; transform: rotate(-10deg); }
+    .s2 { top: 140px; right: 6%; transform: rotate(11deg); }
+    .s3 { top: 340px; left: 10%; transform: rotate(-7deg); }
+    .s4 { top: 360px; right: 12%; transform: rotate(8deg); }
+
+    @keyframes floaty {
+      0%,100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+      50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+    }
+
+    .section {
+      padding: 40px 20px 70px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section h2 {
+      text-align: center;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      margin-bottom: 14px;
+      text-shadow: 0 0 18px rgba(255,255,255,.18);
+    }
+
+    .section p.lead {
+      max-width: 820px;
+      margin: 0 auto 26px;
+      text-align: center;
+      opacity: 0.92;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .card {
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.2);
+      backdrop-filter: blur(8px);
+      transition: transform .18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px) rotate(.4deg);
+    }
+
+    .card .emoji {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+    }
+
+    .loading-box {
+      max-width: 750px;
+      margin: 35px auto 0;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,.22);
+    }
+
+    .loading-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .bar {
+      width: 100%;
+      height: 24px;
+      background: rgba(255,255,255,.1);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 4%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #00f0ff, #ffe600, #ff00b7);
+      transition: width .35s ease;
+    }
+
+    .status-text {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      opacity: 0.95;
+      min-height: 24px;
+    }
+
+    .marquee {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #000;
+      color: #fff700;
+      font-weight: 900;
+      overflow: hidden;
+      white-space: nowrap;
+      z-index: 999;
+      border-top: 2px solid rgba(255,255,255,.15);
+    }
+
+    .marquee span {
+      display: inline-block;
+      padding: 12px 0;
+      padding-left: 100%;
+      animation: scrollText 14s linear infinite;
+    }
+
+    @keyframes scrollText {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .popup {
+      position: fixed;
+      min-width: 220px;
+      max-width: 280px;
+      background: white;
+      color: black;
+      padding: 14px 16px;
+      border: 3px solid black;
+      border-radius: 16px;
+      box-shadow: 8px 8px 0 black;
+      z-index: 3000;
+      animation: popin .15s ease;
+      font-weight: 700;
+    }
+
+    @keyframes popin {
+      from { transform: scale(0.65); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup-title {
+      font-size: .95rem;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .popup button {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: .9rem;
+      box-shadow: none;
+      background: black;
+      color: white;
+    }
+
+    #dvd {
+      position: fixed;
+      left: 30px;
+      top: 120px;
+      width: 110px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff0055, #ff9900);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      letter-spacing: 2px;
+      box-shadow: 0 8px 25px rgba(0,0,0,.35);
+      z-index: 500;
+      user-select: none;
+    }
+
+    .footer-space {
+      height: 90px;
+    }
+
+    @media (max-width: 700px) {
+      .sticker {
+        display: none;
+      }
+
+      .btn-row {
+        min-height: 140px;
+      }
+
+      .danger {
+        position: static !important;
+      }
+
+      #dvd {
+        width: 88px;
+        height: 44px;
+        font-size: .9rem;
+      }
+    }
+  </style>
+</head>
+<body class="noise">
+  <div class="topbar">
+    warning: this website is 100% certified extremely necessary
+  </div>
+
+  <div id="dvd">DVD</div>
+
+  <section class="hero">
+    <div class="stickers">
+      <div class="sticker s1" style="--r:-10deg;">LIMITED TIME NONSENSE</div>
+      <div class="sticker s2" style="--r:11deg;">AWARD-WINNING CONFUSION</div>
+      <div class="sticker s3" style="--r:-7deg;">TRUST THE PROCESS</div>
+      <div class="sticker s4" style="--r:8deg;">0% LOGIC 100% VIBES</div>
+    </div>
+
+    <div class="badge">official landing page of bad decisions</div>
+    <h1>WELCOME TO THE<br>ABSURD ZONE</h1>
+    <p class="subtitle">
+      This is a fully operational nonsense website featuring suspicious buttons,
+      fake loading technology, deeply unnecessary animations, and one very predictable musical consequence.
+    </p>
+
+    <div class="btn-row" id="buttonZone">
+      <button class="primary" onclick="startChaos()">Launch Chaos</button>
+      <button class="secondary" onclick="spawnPopups(6)">Definitely Safe</button>
+      <button class="danger" id="runawayBtn">Do Not Press</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Our Premium Services</h2>
+    <p class="lead">
+      We are proud to offer solutions that solve problems nobody has ever had.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="emoji">🌀</div>
+        <h3>Advanced Vibe Consulting</h3>
+        <p>We provide strategic advice based on almost nothing.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🍕</div>
+        <h3>Quantum Pizza Delivery</h3>
+        <p>Your pizza is both late and early until observed.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🧠</div>
+        <h3>Brain Buffering</h3>
+        <p>Need time to think? We can make it look intentional.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🛸</div>
+        <h3>Suspicious Logistics</h3>
+        <p>Our operations team may or may not be extraterrestrial.</p>
+      </div>
+    </div>
+
+    <div class="loading-box">
+      <div class="loading-label">
+        <span>System Integrity Scan</span>
+        <span id="progressPct">4%</span>
+      </div>
+      <div class="bar">
+        <div class="bar-fill" id="barFill"></div>
+      </div>
+      <div class="status-text" id="statusText">Initializing nonsense engines...</div>
+    </div>
+  </section>
+
+  <div class="footer-space"></div>
+
+  <div class="marquee">
+    <span>
+      ALERT • CHAOS MODE AVAILABLE • WARNING: BUTTON MAY LIE • THIS WEBSITE CONTAINS TRACES OF CONFIDENCE • TRUST NOTHING • WELCOME TO THE INTERNET
+    </span>
+  </div>
+
+  <script>
+    const popupMessages = [
+      "System alert: too much confidence detected.",
+      "Congratulations. You found nothing.",
+      "Please remain calm. Or don't.",
+      "Error 404: common sense not found.",
+      "Loading important nonsense...",
+      "Security warning: vibes are unstable.",
+      "You are now officially overqualified.",
+      "This website has judged your click.",
+      "Access denied by mysterious forces.",
+      "Update complete: situation unchanged."
+    ];
+
+    const loadingMessages = [
+      "Initializing nonsense engines...",
+      "Consulting highly unreliable experts...",
+      "Buffering dramatic effect...",
+      "Scanning for useful information...",
+      "Useful information not found...",
+      "Installing unnecessary confidence...",
+      "Synchronizing with the chaos cloud...",
+      "Finalizing questionable decisions..."
+    ];
+
+    let chaosStarted = false;
+    let popupInterval = null;
+    let loadingInterval = null;
+    let progress = 4;
+
+    const barFill = document.getElementById("barFill");
+    const progressPct = document.getElementById("progressPct");
+    const statusText = document.getElementById("statusText");
+    const runawayBtn = document.getElementById("runawayBtn");
+
+    function randomBetween(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function spawnPopups(count = 4) {
+      for (let i = 0; i < count; i++) {
+        const popup = document.createElement("div");
+        popup.className = "popup";
+
+        const x = randomBetween(10, Math.max(20, window.innerWidth - 290));
+        const y = randomBetween(70, Math.max(100, window.innerHeight - 220));
+
+        popup.style.left = `${x}px`;
+        popup.style.top = `${y}px`;
+
+        popup.innerHTML = `
+          <div class="popup-title">critical notification</div>
+          <div>${popupMessages[Math.floor(Math.random() * popupMessages.length)]}</div>
+          <button onclick="this.parentElement.remove()">understood probably</button>
+        `;
+
+        document.body.appendChild(popup);
+
+        setTimeout(() => {
+          if (popup.parentElement) popup.remove();
+        }, 3200);
+      }
+    }
+
+    function startLoadingMadness() {
+      if (loadingInterval) return;
+
+      loadingInterval = setInterval(() => {
+        const jump = Math.floor(randomBetween(3, 12));
+        progress += jump;
+
+        if (progress >= 100) {
+          progress = 100;
+          barFill.style.width = "100%";
+          progressPct.textContent = "100%";
+          statusText.textContent = "Scan complete. Result: unbelievably suspicious.";
+
+          clearInterval(loadingInterval);
+          loadingInterval = null;
+
+          setTimeout(() => {
+            statusText.textContent = "Opening premium content...";
+          }, 900);
+
+          setTimeout(() => {
+            triggerRickroll();
+          }, 1600);
+
+          return;
+        }
+
+        barFill.style.width = progress + "%";
+        progressPct.textContent = progress + "%";
+        statusText.textContent = loadingMessages[Math.floor(Math.random() * loadingMessages.length)];
+      }, 550);
+    }
+
+    function startChaos() {
+      if (!chaosStarted) {
+        chaosStarted = true;
+        popupInterval = setInterval(() => spawnPopups(2), 2200);
+      }
+
+      spawnPopups(5);
+      startLoadingMadness();
+    }
+
+    function triggerRickroll() {
+      const wantsNewTab = confirm("Important system update ready. Press OK to continue.");
+      const url = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+
+      if (wantsNewTab) {
+        window.open(url, "_blank");
+      } else {
+        window.location.href = url;
+      }
+    }
+
+    function moveRunawayButton() {
+      if (window.innerWidth <= 700) return;
+
+      const padding = 20;
+      const maxX = window.innerWidth - runawayBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - runawayBtn.offsetHeight - 120;
+
+      const x = Math.max(padding, Math.random() * maxX);
+      const y = Math.max(90, Math.random() * maxY);
+
+      runawayBtn.style.position = "fixed";
+      runawayBtn.style.left = `${x}px`;
+      runawayBtn.style.top = `${y}px`;
+      runawayBtn.style.zIndex = "2000";
+    }
+
+    runawayBtn.addEventListener("mouseenter", moveRunawayButton);
+    runawayBtn.addEventListener("click", () => {
+      spawnPopups(8);
+      triggerRickroll();
+    });
+
+    let dvd = document.getElementById("dvd");
+    let dx = 2.4;
+    let dy = 2.1;
+    let posX = 30;
+    let posY = 120;
+
+    function animateDVD() {
+      const maxX = window.innerWidth - dvd.offsetWidth;
+      const maxY = window.innerHeight - dvd.offsetHeight - 45;
+
+      posX += dx;
+      posY += dy;
+
+      if (posX <= 0 || posX >= maxX) dx *= -1;
+      if (posY <= 55 || posY >= maxY) dy *= -1;
+
+      dvd.style.left = posX + "px";
+      dvd.style.top = posY + "px";
+
+      requestAnimationFrame(animateDVD);
+    }
+
+    animateDVD();
+
+    setTimeout(() => {
+      spawnPopups(2);
+    }, 1200);
+  </script>
+</body>
+</html>
